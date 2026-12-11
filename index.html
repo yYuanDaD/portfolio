@@ -1,21 +1,315 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Elementary Factory | Tongfei Zou</title>
-  <style>
-    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 16px/1.5 Arial, sans-serif; }
-    h1 { font-size: 28px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tongfei Zou | Game Developer</title>
+<meta name="description" content="Game development portfolio of Tongfei Zou: Before Dawn, Elementary Factory and Legend of Zelda P1 Gold.">
+<style>
+  :root {
+    --bg: #15131f;
+    --panel: #1e1b2c;
+    --line: #2e2a42;
+    --text: #e9e4f2;
+    --muted: #a59fb8;
+    --lamp: #f2b563;
+    --lamp-dim: #c98f45;
+    --cold: #8fb8d9;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--lamp); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  .pixel { image-rendering: pixelated; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(21, 19, 31, 0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  header.top .name { font-weight: 700; letter-spacing: 0.04em; color: var(--text); }
+  nav a { margin-left: 22px; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--lamp); text-decoration: none; }
+
+  .hero {
+    position: relative;
+    min-height: 420px;
+    display: flex; align-items: flex-end;
+    background: #0d0c14 url("images/menu_building.jpg") center 60% / cover no-repeat;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(21,19,31,0.15) 0%, rgba(21,19,31,0.55) 55%, var(--bg) 100%);
+  }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 40px; }
+  .hero h1 { font-size: 46px; line-height: 1.1; margin: 0 0 8px; }
+  .hero p { font-size: 19px; color: var(--text); margin: 0; max-width: 640px; opacity: 0.92; }
+
+  section { padding: 56px 0 8px; }
+  h2 {
+    font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--lamp); margin: 0 0 18px;
+  }
+  .about p { max-width: 760px; color: var(--text); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
+  .chips li {
+    font-size: 13px; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  }
+
+  .project {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 36px;
+  }
+  .project .body { padding: 28px 30px 30px; }
+  .project h3 { font-size: 30px; margin: 0; }
+  .project .meta { color: var(--muted); font-size: 14px; margin: 4px 0 16px; }
+  .project .pitch { font-size: 17px; margin: 0 0 22px; max-width: 800px; }
+
+  .video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .video iframe, .video img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .video .soon {
+    position: absolute; left: 16px; bottom: 14px; font-size: 13px;
+    background: rgba(0,0,0,0.65); padding: 4px 10px; border-radius: 4px; color: var(--muted);
+  }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 26px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; border-radius: 6px; border: 1px solid var(--line); }
+  .shots figcaption { font-size: 13px; color: var(--muted); margin-top: 5px; }
+
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: 34px; }
+  h4 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cold); margin: 0 0 10px; }
+  ul.did { margin: 0; padding-left: 20px; }
+  ul.did li { margin-bottom: 8px; }
+  ul.did b { color: var(--lamp); font-weight: 600; }
+
+  .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 10px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 6px;
+    background: var(--lamp); color: #1b1408; font-weight: 700; font-size: 15px;
+  }
+  .btn:hover { background: #ffc779; text-decoration: none; }
+  .btn.ghost { background: transparent; color: var(--lamp); border: 1px solid var(--lamp-dim); }
+  .note { font-size: 13px; color: var(--muted); }
+  .note code { background: #0f0e17; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+
+  .project.small .body { display: block; }
+  .project.small .thumb {
+    aspect-ratio: 16 / 9; border-radius: 6px; border: 1px dashed var(--line);
+    background: #12101b center / cover no-repeat; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 13px;
+  }
+  .project.small h3 { font-size: 24px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 760px) {
+    .hero h1 { font-size: 34px; }
+    nav a { margin-left: 14px; }
+    .cols, .project.small .body { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    .project .body { padding: 22px 18px 24px; }
+  }
+</style>
 </head>
 <body>
-  <main>
-    <h1>Elementary Factory</h1>
-    <p>By Tongfei Zou</p>
-    <p>Elementary Factory is a factory automation game where you extract elements, connect machines, and build production chains to complete delivery goals. I designed and implemented the gameplay systems, progression, and interface using Unity and C#.</p>
-    <p><a href="https://github.com/yYuanDaD/portfolio/releases/download/playable-2026-10-18/Elementary_Factory_playable.zip">Download Game</a> (Windows &amp; macOS)</p>
-    <p><a href="p1.html">P1 Gold</a></p>
-  </main>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#">Tongfei Zou</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Tongfei Zou</h1>
+    <p>Game developer at the University of Michigan. I build gameplay systems in Unity and C#: light and enemy AI, factory logistics, combat and room flow.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p>
+      I am a student at the University of Michigan and took EECS 494, Game Design and Development, in Fall 2026.
+      I like building the systems a game's rules stand on, then tuning them until they read clearly and feel fair:
+      light and shadow in a horror puzzle game, production chains in a factory game, and a charged sword in a Zelda dungeon.
+    </p>
+    <ul class="chips">
+      <li>C#</li><li>Unity 6 (URP 2D)</li><li>Unity Input System</li><li>Gameplay programming</li>
+      <li>Enemy AI</li><li>Level design</li><li>UI and progression</li><li>2D Physics</li><li>Pixel art in code</li><li>Git / GitLab</li><li>Jira</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <!-- ===================== Before Dawn (EECS 494 Project 3, Gold) ===================== -->
+    <article class="project">
+      <div class="video" id="trailer" data-youtube="KOg5So8fBf4">
+        <!-- Trailer: put the YouTube video id in data-youtube (the part after watch?v=). Until then the screenshot shows. -->
+        <img src="images/light_and_hound.png" class="pixel" alt="Before Dawn: a lamp's circle of light in a dark storage room, a hound waiting in the shadow">
+        <span class="soon">Trailer coming soon</span>
+      </div>
+      <div class="body">
+        <h3>Before Dawn</h3>
+        <div class="meta">EECS 494 Project 3 (final project) &middot; team of 4 &middot; Oct to Dec 2026 &middot; Windows and macOS</div>
+        <p class="pitch">
+          A top-down puzzle game with some horror in it. Every room is a puzzle of light and shadow:
+          the monsters inside follow their own rules about the light, and you have to reach the exit of each room alive.
+          Three chapters, a boss, hidden rooms and a story about finding your sister in an abandoned building before dawn.
+        </p>
+
+        <div class="shots">
+          <figure>
+            <img src="images/flashlight_ghosts.png" class="pixel" alt="The flashlight beam bursting ghosts in a dark chapter 2 room">
+            <figcaption>Chapter 2: the flashlight bursts the ghosts it touches.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/boss_cocoon.jpg" alt="Chapter 3 boss room: the player's red beam on a giant cocoon, roots on the floor">
+            <figcaption>Chapter 3: the cocoon boss.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/dream_corridor.png" class="pixel" alt="A lit corridor in the chapter 2 dream with a pale ghost girl">
+            <figcaption>The chapter 2 dream corridor.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/flashlight_walk.png" class="pixel" alt="Walking through a dark room with the flashlight on">
+            <figcaption>Every light source changes where it is safe to stand.</figcaption>
+          </figure>
+        </div>
+
+        <div class="cols">
+          <div>
+            <h4>What I did</h4>
+            <ul class="did">
+              <li><b>Light system.</b> A per-pixel light map that decides which floor is lit, what the player's feet stand in and where enemies may walk; lamps on timers that flicker before they change; hand switches and light beams.</li>
+              <li><b>Hound AI.</b> A monster that only walks in the dark: it patrols the edge of the light, chases the player when it sees them and turns back where the light starts.</li>
+              <li><b>Dialogue system and story opening</b>, with a pixel font and 48x48 portraits.</li>
+              <li><b>Chapter 1 rooms</b> and the rooftop scene that ends the chapter.</li>
+              <li><b>Chapter 3:</b> the brute that charges any light it sees, balcony doors that let the sunlight in, the cocoons and the cocoon boss fight.</li>
+              <li><b>Music.</b> The background music of the three chapters, the boss fight and the main menu, with a layer system that brings instruments in and out as you move through a chapter.</li>
+              <li><b>The player character</b> (16x24 sprite, walk cycle, four facings), the pause menu and interaction outlines.</li>
+              <li><b>Release builds</b> for Windows and macOS.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Built with</h4>
+            <p class="note" style="font-size:14px;color:var(--text);margin-top:0">
+              C# and Unity 6 (URP 2D). The pixel art is drawn almost entirely by our own code. Keyboard, mouse and gamepad through the Unity Input System.
+              Original music. Git and GitLab, Jira sprints.
+            </p>
+            <h4 style="margin-top:22px">Play it</h4>
+            <div class="downloads">
+              <!-- Upload BeforeDawn_Gold_Windows_Mac.zip to a release with tag before-dawn-gold in yYuanDaD/portfolio. -->
+              <a class="btn" href="https://github.com/yYuanDaD/portfolio/releases/download/before-dawn-gold/BeforeDawn_Gold_Windows_Mac.zip">Download (Windows &amp; macOS)</a>
+            </div>
+            <p class="note">
+              Windows: unzip and run <code>Windows/lightShadow.exe</code>.<br>
+              macOS (Intel and Apple Silicon): unzip, right-click <code>Mac/lightShadow.app</code> and choose Open.
+              If macOS says the app is damaged, run <code>xattr -cr</code> on it in Terminal.
+            </p>
+            <p class="note">Made with Evan Kash, Nickell Morant and <a href="leo-liu.html">Leo Liu</a>.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== Elementary Factory (EECS 494 Project 2) ===================== -->
+    <article class="project small">
+      <div class="body">
+        <div>
+          <h3>Elementary Factory</h3>
+          <div class="meta">EECS 494 Project 2 (Gold) &middot; solo project &middot; Fall 2026 &middot; Windows and macOS</div>
+          <p>
+            A factory automation game: extract Fire, Water and Wood, connect machines and build production chains
+            that turn them into steam, stone, coal, magic and magic crystals for a central warehouse.
+            Nine staged objectives, twelve build tools and two element tiers.
+          </p>
+          <h4>What I did</h4>
+          <p>
+            I designed and implemented the gameplay systems (extractors, conveyors, tunnels, filters, assemblers,
+            fuel-powered furnaces and pressurizers, storage and accelerators), the objective progression and unlocks,
+            production statistics, and the interface with its component demonstrations.
+          </p>
+          <p class="note">Unity 6 &middot; C# &middot; Unity UI &middot; TextMesh Pro &middot; Kenney Tiny Factory tiles (CC0) and procedural pixel art</p>
+          <div class="downloads">
+            <a class="btn ghost" href="https://github.com/yYuanDaD/portfolio/releases/download/playable-2026-10-18/Elementary_Factory_playable.zip">Download (Windows &amp; macOS)</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== Legend of Zelda P1 Gold (EECS 494 Project 1) ===================== -->
+    <article class="project small">
+      <div class="body">
+        <div>
+          <h3>Legend of Zelda &mdash; P1 Gold</h3>
+          <div class="meta">EECS 494 Project 1 (Gold) &middot; with <a href="leo-liu.html">Leo Liu</a> &middot; Fall 2026 &middot; Windows and macOS</div>
+          <p>
+            A recreation of the classic Zelda dungeon flow with a four-room custom challenge.
+          </p>
+          <h4>What I did</h4>
+          <p>
+            I implemented the custom level, the charged sword mechanic, the projectile barrage encounters,
+            room progression, the charge HUD and the in-game teaching cues.
+          </p>
+          <p class="note">Unity 6 &middot; C# &middot; Unity Input System &middot; 2D Physics</p>
+          <div class="downloads">
+            <a class="btn ghost" href="https://github.com/yYuanDaD/portfolio/releases/download/playable-2026-10-18/P1_Gold_Windows_Mac.zip">Download (Windows &amp; macOS)</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      <!-- TODO: add an email here if wanted -->
+      GitHub: <a href="https://github.com/yYuanDaD">yYuanDaD</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Tongfei Zou</span>
+    <span>Screenshots from Before Dawn.</span>
+  </div>
+</footer>
+
+<script>
+  // Swap the trailer screenshot for the YouTube player once a video id is set.
+  (function () {
+    var box = document.getElementById("trailer");
+    var id = box.getAttribute("data-youtube");
+    if (!id) return;
+    box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) +
+      '" title="Before Dawn trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  })();
+</script>
 </body>
 </html>
